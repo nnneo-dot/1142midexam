@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}系統公告{% endblock %}
+
+{% block content %}
+<article>
+  <h2>系統公告</h2>
+  <p>歡迎使用本系統！請遵守使用規範。</p>
+  <p>如有問題請聯絡管理員。</p>
+  <hr>
+  <a href="{{ url_for('profile') }}" role="button" class="secondary">個人資料</a>
+  {% if session.get('is_admin') %}
+    <a href="{{ url_for('users_list_route') }}" role="button" class="secondary">會員管理</a>
+  {% endif %}
+  <a href="{{ url_for('logout') }}" role="button" class="outline">登出</a>
+</article>
+{% endblock %}

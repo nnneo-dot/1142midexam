@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}編輯會員{% endblock %}
+
+{% block content %}
+<article>
+  <h2>編輯會員：{{ user.username }}</h2>
+  <form method="POST">
+    <label>帳號（不可修改）<input type="text" value="{{ user.username }}" disabled></label>
+    <label>Email（不可修改）<input type="email" value="{{ user.email }}" disabled></label>
+    <label>電話<input type="text" name="phone" value="{{ user.phone }}"></label>
+    <label>出生日期<input type="date" name="birthdate" value="{{ user.birthdate }}"></label>
+    <label>新密碼（不改請留空）<input type="password" name="password"></label>
+    <button type="submit">儲存</button>
+  </form>
+  <a href="{{ url_for('users_list_route') }}" role="button" class="outline secondary">回會員管理</a>
+</article>
+{% endblock %}

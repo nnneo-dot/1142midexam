@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}首頁{% endblock %}
+
+{% block content %}
+<article>
+  <h2>歡迎使用會員系統</h2>
+  <p>這是一個簡單的會員管理系統。</p>
+  {% if not session.get('username') %}
+    <a href="{{ url_for('login_route') }}" role="button">登入</a>
+    <a href="{{ url_for('register_route') }}" role="button" class="secondary">註冊</a>
+  {% else %}
+    <a href="{{ url_for('announcement') }}" role="button">系統公告</a>
+    <a href="{{ url_for('profile') }}" role="button" class="secondary">個人資料</a>
+  {% endif %}
+</article>
+{% endblock %}

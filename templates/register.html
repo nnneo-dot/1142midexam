@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}註冊{% endblock %}
+
+{% block content %}
+<article>
+  <h2>註冊</h2>
+  <form method="POST">
+    <label>帳號 *<input type="text" name="username" required></label>
+    <label>Email *<input type="email" name="email" required></label>
+    <label>密碼 * (6~16字元)<input type="password" name="password" required></label>
+    <label>電話 (選填)<input type="text" name="phone"></label>
+    <label>出生日期 *<input type="date" name="birthdate" required></label>
+    <button type="submit">註冊</button>
+  </form>
+  <p>已有帳號？<a href="{{ url_for('login_route') }}">登入</a></p>
+</article>
+{% endblock %}
